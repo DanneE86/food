@@ -1,0 +1,38 @@
+# Production: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: mat-backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://mat:mat_dev_password@postgres:5432/mat_app?schema=public
+      PORT: 3000
+      HOST: 0.0.0.0
+      NODE_ENV: production
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+      UPLOAD_DIR: /app/uploads
+      OPEN_FOOD_FACTS_BASE_URL: https://world.openfoodfacts.org
+    volumes:
+      - uploads_data:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+    expose:
+      - "3000"
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    container_name: mat-web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  uploads_data:

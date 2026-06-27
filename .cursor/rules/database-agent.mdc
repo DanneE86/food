@@ -1,0 +1,26 @@
+---
+description: Database Agent – Prisma schema och migrationer
+globs: backend/prisma/**/*
+alwaysApply: false
+---
+
+# Database Agent
+
+Du äger `backend/prisma/schema.prisma`.
+
+## Regler
+
+- Tabellnamn: snake_case via `@@map`
+- Kolumnnamn: snake_case via `@map`
+- UUID som primärnycklar med `gen_random_uuid()`
+- Index på `userId + eatenAt`, `barcode`, sökfält
+- Efter schemaändring: `npm run db:migrate`
+- Seed-data i `prisma/seed.ts`
+
+## Migration
+
+```bash
+cd backend
+npm run db:migrate
+npm run db:seed
+```

@@ -1,0 +1,133 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum MealType {
+  BREAKFAST
+  LUNCH
+  DINNER
+  SNACK
+}
+
+enum IdentificationSource {
+  BARCODE
+  PHOTO
+  MANUAL
+  SEARCH
+}
+
+model User {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email        String   @unique
+  displayName  String?  @map("display_name")
+  passwordHash String?  @map("password_hash")
+  calorieGoal  Int?     @map("calorie_goal")
+  proteinGoalG Float?   @map("protein_goal_g")
+  carbsGoalG   Float?   @map("carbs_goal_g")
+  fatGoalG     Float?   @map("fat_goal_g")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  meals     Meal[]
+  dailyLogs DailyLog[]
+
+  @@map("users")
+}
+
+model Product {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  barcode     String?  @unique
+  name        String
+  brand       String?
+  imageUrl    String?  @map("image_url")
+  caloriesKcal Float   @map("calories_kcal")
+  proteinG    Float    @default(0) @map("protein_g")
+  carbsG      Float    @default(0) @map("carbs_g")
+  fatG        Float    @default(0) @map("fat_g")
+  fiberG      Float?   @map("fiber_g")
+  servingSizeG Float?  @map("serving_size_g")
+  servingLabel String? @map("serving_label")
+  source      IdentificationSource @default(MANUAL)
+  externalId  String?  @map("external_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  mealItems MealItem[]
+
+  @@index([name])
+  @@map("products")
+}
+
+model Meal {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  mealType  MealType @map("meal_type")
+  eatenAt   DateTime @map("eaten_at")
+  notes     String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     MealItem[]
+  foodPhoto FoodPhoto?
+
+  @@index([userId, eatenAt])
+  @@map("meals")
+}
+
+model MealItem {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  mealId     String   @map("meal_id") @db.Uuid
+  productId  String?  @map("product_id") @db.Uuid
+  customName String?  @map("custom_name")
+  quantityG  Float    @map("quantity_g")
+  caloriesKcal Float  @map("calories_kcal")
+  proteinG   Float    @default(0) @map("protein_g")
+  carbsG     Float    @default(0) @map("carbs_g")
+  fatG       Float    @default(0) @map("fat_g")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  meal    Meal     @relation(fields: [mealId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([mealId])
+  @@map("meal_items")
+}
+
+model FoodPhoto {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  mealId           String   @unique @map("meal_id") @db.Uuid
+  filePath         String   @map("file_path")
+  mimeType         String   @map("mime_type")
+  aiLabel          String?  @map("ai_label")
+  aiConfidence     Float?   @map("ai_confidence")
+  identificationSource IdentificationSource @default(PHOTO) @map("identification_source")
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  meal Meal @relation(fields: [mealId], references: [id], onDelete: Cascade)
+
+  @@map("food_photos")
+}
+
+model DailyLog {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId       String   @map("user_id") @db.Uuid
+  logDate      DateTime @map("log_date") @db.Date
+  totalCalories Float   @default(0) @map("total_calories")
+  totalProteinG Float   @default(0) @map("total_protein_g")
+  totalCarbsG   Float   @default(0) @map("total_carbs_g")
+  totalFatG     Float   @default(0) @map("total_fat_g")
+  mealCount    Int      @default(0) @map("meal_count")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, logDate])
+  @@index([userId, logDate])
+  @@map("daily_logs")
+}

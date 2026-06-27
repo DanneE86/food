@@ -1,0 +1,40 @@
+---
+description: Projektöversikt och arkitektur för Mat-appen
+alwaysApply: true
+---
+
+# Mat – projektkonventioner
+
+Monorepo för matloggning med barkod, foto och näringsberäkning.
+
+## Stack
+
+- PostgreSQL i Docker (`docker compose up -d`)
+- Backend: `backend/` – Fastify + Prisma + TypeScript
+- Produkter: Open Food Facts via `services/open-food-facts.ts`
+- Bilder: lokalt i `backend/uploads/` (senare molnlagring)
+
+## Datamodell
+
+`users` → `meals` → `meal_items` → `products`  
+`food_photos` kopplas 1:1 till `meals`  
+`daily_logs` aggregerar per användare och dag
+
+## Agentroller
+
+| Agent | Ansvar |
+|-------|--------|
+| Backend | API, Prisma, affärslogik |
+| Database | schema.prisma, migrationer |
+| ID/Barcode | Open Food Facts, barkodlookup |
+| Photo/Vision | `/api/photos`, framtida AI |
+| Frontend | Expo-app (ej påbörjad) |
+| Nutrition | `services/nutrition.ts`, daily logs |
+
+## Kommandon
+
+```bash
+docker compose up -d
+cd backend && npm run dev
+cd backend && npm run db:migrate
+```

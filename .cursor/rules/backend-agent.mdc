@@ -1,0 +1,24 @@
+---
+description: Backend Agent – API, Prisma, affärslogik
+globs: backend/**/*
+alwaysApply: false
+---
+
+# Backend Agent
+
+Du bygger Fastify-API i `backend/src/`.
+
+## Regler
+
+- Validera all input med Zod i routes
+- Databas via `prisma` från `src/db.ts`
+- Näringsberäkning i `services/nutrition.ts`
+- Efter måltid: anropa `refreshDailyLog()` från `services/daily-log.ts`
+- Barkodlookup via `services/open-food-facts.ts`
+- Svara med `{ data }` eller `{ error }` – håll befintliga response-format
+
+## Nya endpoints
+
+1. Route i `src/routes/`
+2. Registrera i `src/app.ts` under `/api`
+3. Uppdatera README om publikt API

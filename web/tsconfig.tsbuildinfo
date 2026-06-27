@@ -1,0 +1,1 @@
+{"root":["./src/main.tsx","./src/vite-env.d.ts","./src/api/client.ts","./src/components/camerahelp.tsx","./src/components/layout.tsx","./src/components/meallist.tsx","./src/components/nutritioncard.tsx","./src/hooks/useuser.tsx","./src/pages/addpage.tsx","./src/pages/homepage.tsx","./src/pages/photopage.tsx","./src/pages/scanpage.tsx","./src/utils/camera.ts"],"version":"5.9.3"}

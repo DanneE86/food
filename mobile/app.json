@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "Mat",
+    "slug": "mat-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "mat",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "se.mat.app"
+    },
+    "android": {
+      "package": "se.mat.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#1a7f4b",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.INTERNET",
+        "android.permission.READ_MEDIA_IMAGES"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Mat behöver kameran för att skanna barkoder och fotografera mat."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Mat behöver åtkomst till bilder för att spara matfoton.",
+          "cameraPermission": "Mat behöver kameran för att fotografera mat."
+        }
+      ]
+    ],
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
