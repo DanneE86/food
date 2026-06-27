@@ -1,3 +1,5 @@
+import { apiUrl } from "../config";
+
 export type MealType = "BREAKFAST" | "LUNCH" | "DINNER" | "SNACK";
 
 export type Product = {
@@ -69,7 +71,7 @@ export const MEAL_TYPE_LABELS: Record<MealType, string> = {
 };
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(path, {
+  const response = await fetch(apiUrl(path), {
     ...init,
     headers: {
       ...(init?.body instanceof FormData ? {} : { "Content-Type": "application/json" }),

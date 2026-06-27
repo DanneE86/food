@@ -163,7 +163,13 @@ http://192.168.1.230:5173
 - **Lägg till** – sök produkt eller egen mat
 - **Foto** – ta/välj bild och koppla till måltid
 
-## Produktion (Docker)
+## Produktion (molnet)
+
+Appen kan köras **utan din dator** med Supabase + Railway + Vercel.
+
+Se **[DEPLOY.md](DEPLOY.md)** för steg-för-steg-guide.
+
+## Produktion (Docker lokalt)
 
 Kör hela stacken byggd för produktion på port **8080**:
 

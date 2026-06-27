@@ -18,6 +18,7 @@ const envSchema = z.object({
     .string()
     .url()
     .default("https://world.openfoodfacts.org"),
+  CORS_ORIGINS: z.string().optional(),
 });
 
 export const env = envSchema.parse(process.env);

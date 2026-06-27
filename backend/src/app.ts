@@ -15,7 +15,11 @@ export async function buildApp() {
     logger: env.NODE_ENV === "development",
   });
 
-  await app.register(cors, { origin: true });
+  await app.register(cors, {
+    origin: env.CORS_ORIGINS
+      ? env.CORS_ORIGINS.split(",").map((o) => o.trim())
+      : true,
+  });
   await app.register(multipart, {
     limits: { fileSize: 10 * 1024 * 1024 },
   });
